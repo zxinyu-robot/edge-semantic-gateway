@@ -2,6 +2,8 @@
 
 # Edge Semantic Gateway — 边侧语义调度网关
 
+自研代码采用 [MIT](LICENSE)。`gazebo/models/go2_description/` 不包含在此授权范围内：该目录的 `package.xml` 声明为 BSD，但未指定版本或版权持有人，模型及资产的来源和许可尚需核实。第三方依赖和模型权重仍适用其各自的许可。
+
 边侧语义调度网关：收端侧 RGB 流 + 子图流双路上行，语义调度后回 `SemanticDirective` 下行。只产出 frontier 级任务建议，不碰运动控制。
 
 > 仓库名 `edge-semantic-gateway`；本目录沿用 `RGB_ws`。
