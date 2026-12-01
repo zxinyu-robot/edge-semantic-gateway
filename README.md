@@ -2,17 +2,6 @@
 
 边侧语义调度网关：收端侧 RGB 流 + 子图流双路上行，语义调度后回 `SemanticDirective` 下行。只产出 frontier 级任务建议，不碰运动控制。
 
-> 仓库名 `edge-semantic-gateway`；本目录沿用 `RGB_ws`。
-
-## 系统角色
-
-| 项目 | 角色 | 与本网关的关系 |
-| --- | --- | --- |
-| [quadruped-crossfloor-nav-ws](https://github.com/zxinyu-robot/quadruped-crossfloor-nav-ws) | Go2 端侧导航执行栈 | 端边协同主链路（`EDGE_HOST` ↔ `GO2_HOST`） |
-| [legged-navigation-runtime](https://github.com/zxinyu-robot/legged-navigation-runtime) | 定位失效恢复 | 安全兜底，优先于一切任务指令 |
-
-详细耦合设计见 [docs/v1-与跨楼层导航栈及恢复插件的耦合.md](docs/v1-与跨楼层导航栈及恢复插件的耦合.md)。
-
 ## 数据流
 
 ```text
@@ -26,16 +15,6 @@ Go2 端侧                            边侧（本网关）
 │                  │  :9879          │  (frontier 级建议)    │
 └──────────────────┘                └─────────────────────┘
 ```
-
-## 调度器
-
-| 调度器 | 说明 | 需要 GPU |
-| --- | --- | --- |
-| `qwen_vl`（默认） | Qwen2.5-VL-3B，视觉+子图对齐选 frontier | 真推理需，无 GPU 用 stub |
-| `layer_fusion_stub` | L0结构+L1视觉+L2任务分层融合（CPU 规则） | 否 |
-| `geom_baseline` | 纯几何基线（frontier 分数最高者） | 否 |
-| `streamvln` | StreamVLN 7B 官方 HTTP 协议 | 是 |
-| `mock` | 仅测连通（取第一个 frontier） | 否 |
 
 ## 师生 trace（蒸馏数据入口）
 
