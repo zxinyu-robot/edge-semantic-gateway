@@ -1,8 +1,4 @@
-> **本仓库已并入 [swarm-adapter-foundation](https://github.com/zxinyu-robot/swarm-adapter-foundation)（目录 `gateway/`），此处只读归档，后续维护在新仓库进行。**
-
 # Edge Semantic Gateway — 边侧语义调度网关
-
-自研代码采用 [MIT](LICENSE)。`gazebo/models/go2_description/` 不包含在此授权范围内：该目录的 `package.xml` 声明为 BSD，但未指定版本或版权持有人，模型及资产的来源和许可尚需核实。第三方依赖和模型权重仍适用其各自的许可。
 
 边侧语义调度网关：收端侧 RGB 流 + 子图流双路上行，语义调度后回 `SemanticDirective` 下行。只产出 frontier 级任务建议，不碰运动控制。
 
@@ -163,31 +159,5 @@ Go2 端侧推 RGB 流 → x86 跑 StreamVLN 7B → 返回导航动作序列。�
 ./scripts/run_visual_sim.sh --png-only        # 导出 corridor 场景 PNG
 ```
 
-## 目录结构
-
-```text
-edge/         边侧网关（对齐器/调度器/语义指令/千问客户端/师生 trace）
-server/       StreamVLN x86 服务端
-go2/          Go2 狗端客户端（拷到狗上）
-sim/          协议级仿真（G0 评测）
-gazebo/       Gazebo 物理仿真
-monitor/      Foxglove 网页监控
-config/       edge/sim/server/monitor 四组 env
-docs/         方案与选型文档
-tests/        无框架测试（trace / semantic_map_client / semantic_writer）
-```
-
-## 设计文档
-
-| 文档 | 说明 |
-| --- | --- |
-| [v1-双路上行语义调度方案.md](docs/v1-双路上行语义调度方案.md) | v1 总方案 |
-| [v1-与跨楼层导航栈及恢复插件的耦合.md](docs/v1-与跨楼层导航栈及恢复插件的耦合.md) | 与端侧两项目的耦合 |
-| [v1-技术验证标准.md](docs/v1-技术验证标准.md) | G0–G4 验证标准 |
-| [v1-世界模型-VLN-VLA选型方案.md](docs/v1-世界模型-VLN-VLA选型方案.md) | 模型选型矩阵 |
-| [v1-Gazebo与Isaac仿真选型.md](docs/v1-Gazebo与Isaac仿真选型.md) | 仿真选型 |
-
-## 参考
-
-- StreamVLN 论文 [arXiv:2507.05240](https://arxiv.org/abs/2507.05240)
-- 真机权重 [mengwei0427/StreamVLN_Video_qwen_1_5_r2r_rxr_envdrop_scalevln_real_world](https://huggingface.co/mengwei0427/StreamVLN_Video_qwen_1_5_r2r_rxr_envdrop_scalevln_real_world)
+## 项目说明
+自研代码采用 [MIT](LICENSE)。`gazebo/models/go2_description/` 不包含在此授权范围内：该目录的 `package.xml` 声明为 BSD，但未指定版本或版权持有人，模型及资产的来源和许可尚需核实。第三方依赖和模型权重仍适用其各自的许可。
